@@ -1,3 +1,4 @@
+
 name: Ma première action
 
 on: push
@@ -11,3 +12,12 @@ jobs:
 
       - name: Afficher les fichiers
         run: ls
+
+      - name: Installer PHP et PHPCS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-pear
+          sudo pear install PHP_CodeSniffer
+
+      - name: Verifier le code PHP
+        run: phpcs src/MesDates.php
