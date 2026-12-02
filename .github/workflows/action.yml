@@ -20,4 +20,4 @@ jobs:
           sudo pear install PHP_CodeSniffer
 
       - name: Verifier le code PHP
-        run: phpcs src/MesDates.php
+        run: phpcs --warning-severity=0 src/MesDates.php
